@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const modules = [
   "Live Weather", "Earth Intelligence Map", "Multi-Model Comparison",
   "Event Timing Analysis", "Climate Intelligence", "Atmospheric Diagnostics",
@@ -9,7 +11,7 @@ export default function Home() {
     <main className="shell">
       <header className="topbar">
         <div className="brand"><span className="mark">E</span><div><strong>EarthSystem AI</strong><small>Weather & Climate Intelligence</small></div></div>
-        <span className="status">Foundation preview</span>
+        <div className="top-actions"><span className="status">Foundation preview</span><Link href="/login" className="login-link">Sign in</Link></div>
       </header>
       <section className="hero">
         <p className="eyebrow">INDIA-FIRST RESEARCH PLATFORM</p>
