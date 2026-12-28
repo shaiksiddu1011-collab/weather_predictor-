@@ -1,37 +1,39 @@
 # EarthSystem AI
 
-Phase 1 foundation scaffold for an India-first Earth-system weather and climate research platform.
+India-first weather and climate research platform.
 
-## Architecture
-- `frontend/`: Next.js App Router + TypeScript UI.
-- `backend/`: FastAPI service and health endpoint.
-- Supabase: PostgreSQL, Auth and Storage (connect after creating/selecting a dedicated project).
-- Deployment: Vercel for frontend; a free-tier Python host for FastAPI, subject to provider limits and sleep/cold-start behavior.
+## Project layout
+- `frontend/`: Next.js 15 App Router + TypeScript UI and Supabase Auth.
+- `backend/`: FastAPI service foundation.
+- `docs/`: architecture, implementation checklists and SQL setup.
+- Supabase: PostgreSQL, Auth and row-level security.
 
-## Local setup
+## Frontend local setup
+1. Copy `frontend/.env.example` to `frontend/.env.local`.
+2. Fill in the Supabase project URL and publishable key.
+3. Run:
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+4. Open `http://localhost:3000`.
 
-### Backend
+## Supabase Auth setup
+1. Run `docs/phase-1-authentication.sql` once in the Supabase SQL Editor.
+2. In Authentication > URL Configuration, set the Site URL to your deployed frontend origin when deployed.
+3. Add redirect URLs for local development (`http://localhost:3000/auth/callback`) and the deployed frontend (`https://YOUR-VERCEL-DOMAIN/auth/callback`).
+4. Use the project's publishable key only in the frontend. Never expose service-role or secret keys.
+
+## Backend local setup
 ```bash
 cd backend
 python -m venv .venv
-# Windows: .venv\Scripts\activate
+# Windows: .venv\\Scripts\\activate
 # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
-Open `http://127.0.0.1:8000/health`.
 
-### Frontend
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Open `http://localhost:3000`.
-
-## Environment
-Copy `.env.example` to `.env` in the relevant app directory. Never commit secrets.
-The Supabase project URL and publishable key may be used by the browser only after RLS and access policies are configured. Never expose a service-role key or Gemini key in frontend variables.
-
-## Phase 1 status
-This is a starter scaffold, not a deployed or connected application. Repository creation, Supabase project selection, authentication wiring, database migrations and deployment are pending.
+## Scientific integrity
+Forecast and climate outputs will be shown only after real provider integration, validation and provenance tracking. The current UI is a foundation, not a source of live forecasts.
