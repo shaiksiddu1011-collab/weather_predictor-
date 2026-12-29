@@ -55,3 +55,17 @@ Use object paths shaped like `<authenticated-user-uuid>/<random-file-id>.pdf`. V
 - `GET /api/v1/admin/health`: app_metadata admin-claim check.
 
 These endpoints are foundation checks, not a declaration that the entire product is production-ready.
+
+
+## Vercel FastAPI deployment
+
+The separate `earthsystem-ai-api` Vercel project uses `backend` as its Root Directory and detects the FastAPI framework. Its ASGI entrypoint is `backend/api/index.py`, which exports `app` from `app.main`.
+
+Configure the following environment variables in the API project (Production, Preview and Development as appropriate):
+
+- `ALLOWED_ORIGINS`: exact trusted frontend origins, comma-separated.
+- `SUPABASE_URL`: existing Supabase project URL.
+- `SUPABASE_PUBLISHABLE_KEY`: Supabase publishable key.
+- `GEMINI_API_KEY`: optional until the Gemini model endpoint is implemented.
+
+The API project must remain separate from the existing Next.js `earthsystem-ai` project. Do not change the frontend project's Root Directory.
