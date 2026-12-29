@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.auth import get_current_user, require_admin
 from app.core.config import settings
+from app.api.weather import router as weather_router
 
 app = FastAPI(
     title="EarthSystem AI API",
@@ -17,6 +18,9 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
 )
+
+
+app.include_router(weather_router, prefix="/api/v1")
 
 
 @app.get("/health", tags=["health"])
