@@ -22,7 +22,7 @@ export default function Home() {
       </section>
       <section className="section">
         <div className="section-head"><div><p className="eyebrow">WORKSPACE MODULES</p><h2>Research divisions</h2></div><span className="muted">Planned modules</span></div>
-        <div className="grid">{modules.map((m, i) => <article className="tile" key={m}><span className="num">{String(i + 1).padStart(2, "0")}</span><h3>{m}</h3><p>Planned for a later implementation phase.</p></article>)}</div>
+        <div className="grid">{modules.map((m, i) => <article className="tile" key={m}><span className="num">{String(i + 1).padStart(2, "0")}</span><h3>{m}</h3><p>{i === 0 ? "Live city search, current conditions, seven-day outlook and location map." : "Planned for a later implementation phase."}{i === 0 && <><br /><Link href="/weather" className="login-link" style={{display:"inline-block",marginTop:12}}>Open live weather →</Link></>}</p></article>)}</div>
       </section>
       <footer>EarthSystem AI · Phase 1 scaffold · Scientific outputs are not yet enabled.</footer>
     </main>
