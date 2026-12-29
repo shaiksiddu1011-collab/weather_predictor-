@@ -40,3 +40,11 @@ footer { border-top:1px solid var(--line); margin-top:54px; padding-top:18px; }
 .identity-row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0 22px; margin-bottom: 18px; border-bottom: 1px solid #29483c; color: #91a99c; font-size: 13px; }
 .identity-row strong { color: #e3eee7; overflow-wrap: anywhere; text-align: right; }
 .account-card { margin-top: 5vh; }
+
+.top-actions { display:flex; align-items:center; gap:14px; }
+.api-status { display:flex; align-items:center; flex-wrap:wrap; gap:7px; color:#b7d9e3; font-size:11px; border:1px solid var(--line); border-radius:99px; padding:8px 11px; }
+.api-status-dot { width:7px; height:7px; border-radius:50%; background:#d4a64a; }
+.api-online .api-status-dot { background:#54d69a; }
+.api-offline .api-status-dot { background:#e27676; }
+.api-status-detail { color:var(--muted); padding-left:4px; }
+@media(max-width:650px) { .top-actions { gap:8px; flex-wrap:wrap; justify-content:flex-end; } .api-status-detail { display:none; } }
