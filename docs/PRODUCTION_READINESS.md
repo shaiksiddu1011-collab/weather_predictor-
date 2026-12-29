@@ -26,11 +26,13 @@ The example admin health route reads the `role` claim from trusted `app_metadata
 
 ## Supabase persistence and document storage
 
-Migration `20261229144910_phase_2_private_research_conversations_and_documents.sql` adds:
+Migrations `20261229144910` and `20261229145142` add:
 - Owner-scoped research conversations and messages.
 - Owner-scoped PDF document metadata.
 - A private `research-documents` Storage bucket with a 10 MiB limit and PDF MIME allowlist.
 - Row-level security and per-user Storage folder policies.
+- Explicit table grants (no anonymous table privileges and no client TRUNCATE privilege).
+- Same-owner workspace checks and user-only message insertion from authenticated clients.
 
 Use object paths shaped like `<authenticated-user-uuid>/<random-file-id>.pdf`. Validate the actual PDF signature and size on the server before processing; MIME metadata alone is not sufficient. Never expose private Storage objects publicly.
 
